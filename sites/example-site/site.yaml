@@ -1,0 +1,105 @@
+# Site config — example-site (template)
+#
+# 이 파일은 사이트별 운영 설정의 템플릿입니다.
+# 실제 사용 시 모든 placeholder (your-*, example.com 등) 를
+# 본인 채널/블로그 값으로 교체하세요.
+#
+# 시크릿 (OAuth 토큰, API 키 등) 은 sites/<slug>/secrets/ 에 두고
+# .gitignore 로 제외 (이미 적용됨).
+
+slug: example-site
+display_name: "Example Channel"
+niche: example_niche
+source_blog_slug: example-site
+
+# 영상 설명 끝의 "관련 블로그 글" 링크 베이스 도메인.
+# blog/ state 의 post_url host 가 이 도메인으로 치환됨 (path/query 유지).
+blog_url_base: "https://example.com"
+
+# Persona — 채널 톤·말투. 본인 시청자 페르소나로 교체.
+persona: |
+  본인 채널의 타겟 시청자에게 어울리는 화자 톤.
+  예: 친근한 존댓말 / 권위적이지 않음 / 구체적 숫자와 실생활 예시 위주.
+  전문 용어 최소화, 나오면 즉시 풀어쓰기.
+
+# TTS 보이스 — supertonic 또는 voicebox 사용
+voice_preset: "supertonic:M2"
+# 템플릿 동일성 회피 — run_id 해시로 로테이션 (YT "inauthentic content" 정책 대응)
+voice_presets:
+  - "supertonic:M2"
+  - "supertonic:M4"
+  - "voicebox:sohee"     # Voicebox Qwen CustomVoice (데스크톱 앱 실행 필요)
+speech_speed: 1.3                     # TTS 재생 배속 (1.0=기본)
+tts_steps: 10                          # Supertonic diffusion 샘플링 스텝
+
+# BGM 로테이션 — assets/bgm/ 에 본인 파일 두고 목록 갱신
+bgm_files:
+  - "bgm/track-1.mp3"
+  - "bgm/track-2.mp3"
+  - "bgm/track-3.mp3"
+
+# Remotion 배경 테마 (THEMES 키)
+themes:
+  - "dark_blue"
+  - "warm_earth"
+  - "cool_teal"
+
+# Hero 이미지 (Gemini 2.5 Flash Image 로 매 영상 1장 생성 → 블러+딤 처리 배경)
+hero_image:
+  model: "gemini-2.5-flash-image"
+  enabled: true
+
+# === YouTube 업로드 설정 ===
+# OAuth 토큰은 sites/<slug>/secrets/youtube_token.pickle 에 둠 (gitignored).
+# scripts/youtube_oauth_setup.py 로 1회 발급.
+youtube:
+  owner_account: "your-bot-account@example.com"  # 브랜드 계정 소유 구글 계정 (이메일)
+  channel_id: "UCxxxxxxxxxxxxxxxxxxxxxx"          # 본인 채널 ID
+  handle: "@your-handle"                           # 본인 채널 핸들
+  default_category_id: 27                          # YouTube category id (27 = Education)
+  default_language: ko
+  made_for_kids: false
+  altered_content: true                            # AI 생성 콘텐츠 정책 준수
+
+  # 채널 1회성 brandingSettings (scripts/channel_setup.py 가 적용)
+  branding:
+    description: |
+      본인 채널 소개. 타겟 시청자, 콘텐츠 종류, 업로드 일정 등을 명시.
+    keywords:
+      - keyword-1
+      - keyword-2
+      - keyword-3
+    country: KR
+
+  # 매 업로드 시 자동 추가될 재생목록 ID
+  playlists:
+    long:
+      - "PLxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"   # 롱폼 재생목록
+    short:
+      - "PLxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"   # 쇼츠 재생목록
+
+# === 콘텐츠 spec ===
+longform:
+  target_duration_sec: [300, 480]   # 5-8분
+  target_char_count: [1100, 1900]
+  aspect_ratio: "16:9"
+  resolution: [1920, 1080]
+  fps: 30
+
+shorts:
+  target_duration_sec: [30, 60]
+  target_char_count: [150, 320]
+  aspect_ratio: "9:16"
+  resolution: [1080, 1920]
+  fps: 30
+
+critic:
+  pass_threshold: 6       # 10점 만점
+  max_retries: 2
+
+# === 업로드 모드 ===
+upload:
+  default_mode: schedule           # draft | schedule | publish
+  long_publish_kst: "09:00"        # 롱폼: 오전 시청 피크
+  short_publish_kst: "19:00"       # 쇼츠: 저녁 시청 피크
+  schedule_kst_time: "09:00"       # legacy fallback (long_publish_kst 없을 때만 사용)

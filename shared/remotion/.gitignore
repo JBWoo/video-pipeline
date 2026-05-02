@@ -1,0 +1,5 @@
+node_modules/
+out/
+.remotion/
+public/tmp_narration/
+*.log

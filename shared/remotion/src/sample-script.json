@@ -1,0 +1,23 @@
+{
+  "long": {
+    "hook": "노인장기요양보험, 알고 계셨나요?",
+    "body": "오늘은 노인장기요양보험에 대해 알기 쉽게 설명해 드릴게요.",
+    "cta": "구독 부탁드려요.",
+    "scenes": [
+      {"text": "샘플 롱폼", "visual": {"type":"title_card","title":"샘플 롱폼"}}
+    ]
+  },
+  "short": {
+    "hook": "1분 만에 노인장기요양보험 핵심만 알려드릴게요.",
+    "body": "65세 미만도 신청 가능합니다.",
+    "cta": "채널에서 전체 내용 확인하세요.",
+    "scenes": [
+      {"text":"1분 만에 노인장기요양보험 핵심만 알려드릴게요.", "visual":{"type":"title_card","title":"노인장기요양보험","subtitle":"1분 핵심 정리"}},
+      {"text":"65세 이상이거나 노인성 질병이 있으면 신청할 수 있어요.", "visual":{"type":"checklist","items":["65세 이상","65세 미만, 노인성 질병"]}},
+      {"text":"시설은 20%, 재가서비스는 15%를 본인이 내요.", "visual":{"type":"stat_row","stats":[{"label":"시설","value":"20%"},{"label":"재가","value":"15%"}]}},
+      {"text":"소득에 따라 최대 100%까지 감면됩니다.", "visual":{"type":"counter","value":"100%","label":"최대 감면","trend":"up","color":"gold"}},
+      {"text":"가까운 국민건강보험공단에 문의하세요.", "visual":{"type":"callout","text":"국민건강보험공단에 문의","icon":"magnifier"}},
+      {"text":"전체 내용은 채널에서 확인해주세요.", "visual":{"type":"callout","text":"채널에서 전체 영상","icon":"arrow"}}
+    ]
+  }
+}

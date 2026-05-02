@@ -1,0 +1,41 @@
+# Secrets
+sites/*/secrets/
+*.pickle
+*.json.tok
+.env
+.env.*
+!.env.example
+
+# Runtime artifacts
+logs/
+output/
+state/
+assets/cache/
+shared/remotion/public/heroes/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Node (Remotion)
+shared/remotion/node_modules/
+shared/remotion/out/
+shared/remotion/.remotion/
+
+# Editor
+.DS_Store
+.vscode/
+.idea/
+
+# Internal session notes (excluded from public mirror)
+backlog/
+
+# Remotion runtime artifacts
+shared/remotion/public/tmp_narration/
+shared/remotion/public/bgm/
+shared/remotion/public/heroes/
+shared/remotion/public/*.mp3

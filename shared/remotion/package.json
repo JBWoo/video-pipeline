@@ -1,0 +1,25 @@
+{
+  "name": "video-pipeline-remotion",
+  "version": "0.1.0",
+  "description": "Remotion compositions for video-pipeline (Shorts 9:16 + LongForm 16:9)",
+  "private": true,
+  "scripts": {
+    "start": "remotion studio",
+    "render:shorts": "remotion render Shorts9x16 out/shorts.mp4",
+    "render:long": "remotion render LongForm16x9 out/longform.mp4",
+    "build": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/bundler": "^4.0.0",
+    "@remotion/cli": "^4.0.0",
+    "@remotion/renderer": "^4.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "typescript": "^5.5.0"
+  }
+}
